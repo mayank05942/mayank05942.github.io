@@ -1,0 +1,158 @@
+/* Layout after Jon Barron's page; paper buttons after al-folio; highlights after P. Izmailov. */
+:root {
+  --text: #2b2b2b;
+  --muted: #5d5d5d;
+  --light: #8a8a8a;
+  --accent: #2d63b0;
+  --rule: #e4e4e4;
+  --highlight: #fffbe6;
+  --tile: #eef3fb;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Source Sans 3", "Source Sans Pro", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+  background: #fff;
+}
+main { max-width: 860px; margin: 0 auto; padding: 40px 20px 30px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 34px; font-weight: 400; margin: 0 0 4px; letter-spacing: .2px; }
+h1 b { font-weight: 700; }
+h2 {
+  font-size: 22px; font-weight: 700; margin: 38px 0 12px;
+  padding-bottom: 4px; border-bottom: 1px solid var(--rule);
+}
+.subtitle { color: var(--muted); margin: 0 0 14px; font-size: 16px; }
+
+/* ---------- header ---------- */
+.intro { display: flex; gap: 32px; align-items: flex-start; }
+.intro .bio { flex: 1; }
+.intro .bio p { margin: 0 0 12px; }
+.photo {
+  flex: 0 0 190px; width: 190px; height: 190px; border-radius: 50%;
+  object-fit: cover; background: var(--tile);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 54px; font-weight: 600; color: var(--accent);
+}
+.links { margin-top: 6px; font-size: 15.5px; }
+.links a { white-space: nowrap; }
+.links .sep { color: var(--light); margin: 0 7px; }
+
+/* ---------- highlights ---------- */
+ul.highlights { margin: 0; padding-left: 20px; }
+ul.highlights li { margin: 3px 0; }
+.venue { font-weight: 600; }
+
+/* ---------- publications ---------- */
+.pubnote { color: var(--muted); margin: 0 0 14px; }
+.paper {
+  display: flex; gap: 22px; padding: 14px 12px; border-radius: 6px; margin: 0 -12px;
+}
+.paper.hl { background: var(--highlight); }
+.thumb {
+  flex: 0 0 200px; width: 200px; height: 125px; border-radius: 4px; overflow: hidden;
+  background: #fff; border: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: center;
+}
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.thumb.tile {
+  background: var(--tile); border-color: #d9e3f3; flex-direction: column;
+  color: var(--accent); text-align: center; padding: 6px;
+}
+.thumb.tile .t1 { font-weight: 700; font-size: 19px; line-height: 1.15; }
+.thumb.tile .t2 { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.pbody { flex: 1; min-width: 0; }
+.ptitle { font-weight: 700; font-size: 16.5px; line-height: 1.35; color: var(--text); }
+a.ptitle:hover { color: var(--accent); text-decoration: none; }
+.authors { margin-top: 3px; font-size: 15px; color: var(--muted); }
+.authors b { color: var(--text); }
+.pvenue { margin-top: 1px; font-size: 15px; font-style: italic; }
+.badge {
+  display: inline-block; font-style: normal; font-size: 12px; font-weight: 700;
+  color: #b3261e; border: 1px solid #e8b4b0; border-radius: 3px; padding: 0 5px; margin-left: 6px;
+  vertical-align: 1px;
+}
+.tldr { margin-top: 5px; font-size: 15px; }
+.btns { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 6px; }
+.btn {
+  font: inherit; font-size: 12.5px; letter-spacing: .4px; text-transform: uppercase;
+  color: var(--text); background: #fff; border: 1px solid #c9c9c9; border-radius: 3px;
+  padding: 1px 8px; cursor: pointer; line-height: 1.6;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.btn.on { border-color: var(--accent); color: var(--accent); }
+.drop {
+  display: none; margin-top: 8px; font-size: 14.5px; line-height: 1.5;
+  background: #fafafa; border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px;
+}
+.drop.open { display: block; }
+pre.bib { margin: 0; white-space: pre-wrap; word-break: break-word; font-size: 12.5px; line-height: 1.45; }
+
+/* ---------- other sections ---------- */
+ul.plain { margin: 0; padding-left: 20px; }
+ul.plain li { margin: 4px 0; }
+footer {
+  max-width: 860px; margin: 0 auto; padding: 18px 20px 40px; color: var(--light);
+  font-size: 13.5px; border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 640px) {
+  main { padding-top: 26px; }
+  .intro { flex-direction: column-reverse; align-items: center; gap: 18px; }
+  .photo { flex-basis: 150px; width: 150px; height: 150px; font-size: 44px; }
+  .paper { flex-direction: column; gap: 10px; }
+  .thumb { flex-basis: auto; width: 100%; height: 150px; }
+}
+
+/* ---------- top menu ---------- */
+.topnav { display: flex; justify-content: flex-end; gap: 22px; margin: -14px 0 18px; font-size: 15.5px; }
+.topnav a { color: var(--muted); }
+.topnav a:hover { color: var(--accent); text-decoration: none; }
+.topnav a.active { color: var(--accent); font-weight: 600; }
+
+/* ---------- coloured key phrases in the bio ---------- */
+.bio strong { color: var(--accent); font-weight: 600; }
+
+/* ---------- travel timeline ---------- */
+.timeline { position: relative; margin: 26px 0 0; padding-left: 30px; }
+.timeline::before {
+  content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: #dbe4f3;
+}
+.trip { position: relative; margin: 0 0 34px; }
+.trip::before {
+  content: ""; position: absolute; left: -27px; top: 7px; width: 12px; height: 12px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--accent);
+}
+.trip .when { font-size: 13.5px; letter-spacing: .5px; text-transform: uppercase; color: var(--light); }
+.trip .where { font-size: 20px; font-weight: 700; margin: 1px 0 2px; }
+.trip .where .country { font-weight: 400; color: var(--muted); }
+.trip .story { margin: 4px 0 10px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.gallery img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; cursor: zoom-in; display: block;
+  background: var(--tile);
+}
+.gallery .empty {
+  grid-column: 1 / -1; border: 1.5px dashed #c9d6ec; border-radius: 6px; padding: 18px; text-align: center;
+  color: var(--light); font-size: 14px;
+}
+.lightbox {
+  position: fixed; inset: 0; background: rgba(15, 18, 25, .9); display: none;
+  align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 88vh; border-radius: 6px; }
+.lightbox .cap { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #e8e8e8; font-size: 14px; }
+
+/* ---------- year headings on the travel timeline ---------- */
+.timeline h2.year {
+  position: relative; margin: 6px 0 18px -30px; padding: 0; border: 0;
+  display: inline-block; font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  color: #fff; background: var(--accent); border-radius: 999px; padding: 3px 12px;
+}
+.timeline h2.year:not(:first-child) { margin-top: 10px; }

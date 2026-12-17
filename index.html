@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayank Nautiyal</title>
+<meta name="description" content="Mayank Nautiyal, doctoral researcher in probabilistic machine learning at Uppsala University: simulation-based inference and uncertainty quantification in vision-language models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<main>
+
+<nav class="topnav"><a class="active" href="index.html">Home</a><a href="travel.html">Travel</a><a href="cv.pdf">CV</a></nav>
+
+<!-- ==================== HEADER (Barron layout) ==================== -->
+<section class="intro">
+  <div class="bio">
+    <h1>Mayank <b>Nautiyal</b></h1>
+    <p class="subtitle">Doctoral Researcher in Probabilistic Machine Learning · Uppsala University</p>
+    <p>I am a doctoral researcher at the Department of Information Technology, <strong>Uppsala University</strong>, Sweden, advised by
+      Prashant Singh, Andreas Hellander and Carl Nettelblad.
+      I develop <strong>deep generative models</strong>, mainly <strong>diffusion and flow matching</strong>, that estimate full probability distributions
+      instead of point estimates. My research covers <strong>Bayesian inference for stochastic simulators</strong> with intractable
+      likelihoods and <strong>uncertainty quantification in pre-trained vision–language models</strong>.</p>
+    <p>Before my PhD, I completed an M.Tech. in Electrical Engineering at <strong>IIT Gandhinagar</strong>, where I received the
+      <strong>Gold Medal for Outstanding Research</strong>, and worked as a Knowledge Associate at C-DAC, Pune.</p>
+    <p>Outside research, I love <a href="travel.html">travelling</a>, cooking and thrifting.</p>
+    <p>I expect to complete my PhD in <strong>September 2027</strong> and am open to <strong>research scientist and postdoctoral positions</strong>.</p>
+    <div class="links">
+      <a href="mailto:mayank.nautiyal@it.uu.se">Email</a><span class="sep">/</span>
+      <a href="cv.pdf">CV</a><span class="sep">/</span>
+      <a href="https://scholar.google.com/citations?user=PeYaiaIAAAAJ">Google Scholar</a><span class="sep">/</span>
+      <a href="https://github.com/mayank05942">GitHub</a><span class="sep">/</span>
+      <a href="https://www.linkedin.com/in/mayank-nautiyal-494b45164">LinkedIn</a><span class="sep">/</span>
+      <a href="https://orcid.org/0000-0003-0572-3518">ORCID</a>
+    </div>
+  </div>
+  <img class="photo" src="images/photo.jpg?v=5" alt="Mayank Nautiyal">
+</section>
+
+<!-- ==================== HIGHLIGHTS (Izmailov) ==================== -->
+<h2>Highlights</h2>
+<ul class="highlights">
+  <li><span class="venue">WACV 2027:</span> PROVE accepted as an oral presentation.</li>
+  <li><span class="venue">ICML 2026:</span> REPVLM, epistemic uncertainty for vision–language models (joint first author).</li>
+  <li><span class="venue">AISTATS 2026:</span> ConDiSim, conditional diffusion models for simulation-based inference.</li>
+  <li><span class="venue">IJCNN 2025:</span> variational autoencoders for simulation-based inference (oral presentation).</li>
+  <li>Supervised eight Master's students; four of them co-authored OneFlowSBI.</li>
+  <li>Reviewer for CVPR 2027 and IJCNN 2026.</li>
+</ul>
+
+<!-- ==================== PUBLICATIONS (Barron thumbnails + al-folio buttons) ==================== -->
+<h2>Publications</h2>
+<p class="pubnote">* equal contribution; † Master's student supervised by me.</p>
+
+<!-- PROVE -->
+<div class="paper">
+  <div class="thumb"><img src="images/prove.png" alt="PROVE architecture"></div>
+  <div class="pbody">
+    <a class="ptitle" href="https://arxiv.org/pdf/2610.32440">PROVE: Probabilistic Visual Grounding via Patch-Level Evidence for Vision–Language Models</a>
+    <div class="authors"><b>Mayank Nautiyal</b>, Tianru Zhang, Li Ju, Ekta Vats, Prashant Singh</div>
+    <div class="pvenue">WACV 2027<span class="badge">Oral</span></div>
+    <div class="tldr">An evidential adapter on frozen CLIP patch features that gives, in one forward pass, a grounding map, a per-patch uncertainty map and an absent-object score.</div>
+    <div class="btns">
+      <a class="btn" href="https://arxiv.org/pdf/2610.32440">PDF</a>
+      <a class="btn" href="https://arxiv.org/abs/2610.32440">arXiv</a>
+      <a class="btn" href="https://github.com/mayank05942/PROVE">Code</a>
+      <button class="btn" data-drop="abs-prove">Abstract</button>
+      <button class="btn" data-drop="bib-prove">BibTeX</button>
+    </div>
+    <div class="drop" id="abs-prove">Visual grounding with vision-language models such as CLIP typically produces a single deterministic relevance map for an image-query pair, without indicating whether the localisation is reliable or whether the referent is present at all. We introduce PROVE (Probabilistic Visual Grounding via Patch-Level Evidence), a post-hoc evidential adapter that maps frozen CLIP patch features to per-patch Beta distributions without modifying the backbone. PROVE casts grounding as per-patch membership: each patch accumulates positive and negative evidence for whether it belongs to the referent, so a query may match zero, one, or many patches. We train PROVE with an evidential objective on soft patch-coverage targets, and define a prior-pull objective that keeps absent-referent examples near an uninformative prior, so that vacuity serves as an absence signal without a dedicated presence classifier. During inference, a single forward pass yields, in closed form, a posterior-mean grounding map, a spatial vacuity map, and an image-level absence score. We evaluate PROVE on referring-expression benchmarks: it is competitive in localisation with state-of-the-art CLIP grounding methods, its uncertainty tracks localisation error and supports selective prediction under abstention, and its image-level score detects when the referent is absent altogether. Our evidential patch-membership modelling offers a simple, drop-in mechanism for probabilistic verification in frozen vision-language grounding systems.</div>
+    <div class="drop" id="bib-prove"><pre class="bib">@inproceedings{nautiyal2027prove,
+  title     = {{PROVE}: Probabilistic Visual Grounding via Patch-Level Evidence for Vision-Language Models},
+  author    = {Nautiyal, Mayank and Zhang, Tianru and Ju, Li and Vats, Ekta and Singh, Prashant},
+  booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}</pre></div>
+  </div>
+</div>
+
+<!-- GeoFlowVLM -->
+<div class="paper">
+  <div class="thumb"><img src="images/geoflowvlm.png" alt="GeoFlowVLM overview"></div>
+  <div class="pbody">
+    <a class="ptitle" href="https://arxiv.org/pdf/2605.13352">GeoFlowVLM: Geometry-Aware Joint Uncertainty for Frozen Vision–Language Embeddings</a>
+    <div class="authors"><b>Mayank Nautiyal</b>, Li Ju, Tianru Zhang, Andreas Hellander, Ekta Vats, Prashant Singh</div>
+    <div class="pvenue">arXiv preprint, 2026</div>
+    <div class="tldr">A joint density of image and text embeddings on two hyperspheres, learned with masked Riemannian flow matching, that gives separate aleatoric and epistemic uncertainty scores.</div>
+    <div class="btns">
+      <a class="btn" href="https://arxiv.org/pdf/2605.13352">PDF</a>
+      <a class="btn" href="https://arxiv.org/abs/2605.13352">arXiv</a>
+      <button class="btn" data-drop="abs-geo">Abstract</button>
+      <button class="btn" data-drop="bib-geo">BibTeX</button>
+    </div>
+    <div class="drop" id="abs-geo">Frozen vision-language models (VLMs) typically represent images and text as deterministic embeddings, which do not directly provide estimates of aleatoric uncertainty arising from ambiguous image–text correspondences or epistemic uncertainty reflecting limited data support. We consider the post-hoc uncertainty quantification setting in which probabilistic adapters are trained on frozen VLM embeddings. Existing methods either fit unimodal distributions around individual embeddings, often in Euclidean space, or learn densities for each modality separately. Most address only one type of uncertainty, and to our knowledge, none learns a joint density of image and text embeddings. We propose GeoFlowVLM, which learns a flexible joint density of image and text embeddings on the product of two hyperspheres using a single masked Riemannian flow matching model. The model provides both marginal and conditional densities, from which we derive two complementary uncertainty scores: an aleatoric score based on pointwise mutual information and an epistemic score based on joint density. In retrieval calibration across four datasets with CLIP and SigLIP backbones, GeoFlowVLM's aleatoric score is the only evaluated score for which Recall@1 decreases with increasing uncertainty in all 16 settings, particularly when a caption matches many images. Further, in selective zero-shot classification across five datasets, the epistemic score outperforms the geometry-aware baseline REPVLM, including under distribution shift.</div>
+    <div class="drop" id="bib-geo"><pre class="bib">@article{nautiyal2026geoflowvlm,
+  title   = {{GeoFlowVLM}: Geometry-Aware Joint Uncertainty for Frozen Vision-Language Embeddings},
+  author  = {Nautiyal, Mayank and Ju, Li and Zhang, Tianru and Hellander, Andreas and Vats, Ekta and Singh, Prashant},
+  journal = {arXiv preprint arXiv:2605.13352},
+  year    = {2026}
+}</pre></div>
+  </div>
+</div>
+
+<!-- OneFlowSBI -->
+<div class="paper">
+  <div class="thumb"><img src="images/oneflowsbi.png" alt="OneFlowSBI ternary mask"></div>
+  <div class="pbody">
+    <a class="ptitle" href="https://arxiv.org/pdf/2601.22951">OneFlowSBI: One Model, Many Queries for Simulation-Based Inference</a>
+    <div class="authors"><b>Mayank Nautiyal</b>, Li Ju, Melker Ernfors†, Klara Hagland†, Ville Holma†, Maximilian Werkö Söderholm†, Andreas Hellander, Prashant Singh</div>
+    <div class="pvenue">arXiv preprint, 2026</div>
+    <div class="tldr">One masked flow matching network for the posterior, the likelihood and any conditional or marginal, scaling to problems with up to 20,300 variables.</div>
+    <div class="btns">
+      <a class="btn" href="https://arxiv.org/pdf/2601.22951">PDF</a>
+      <a class="btn" href="https://arxiv.org/abs/2601.22951">arXiv</a>
+      <button class="btn" data-drop="abs-ofs">Abstract</button>
+      <button class="btn" data-drop="bib-ofs">BibTeX</button>
+    </div>
+    <div class="drop" id="abs-ofs">Simulation-based inference (SBI) methods typically amortize a single query, usually the posterior, so each further conditional or marginal needs its own model. Existing generalists amortize many queries in one transformer with one token per variable, so their attention cost grows quadratically with the number of variables. We introduce OneFlowSBI, a masked flow matching framework that trains one network on the joint distribution of parameters and observations. A ternary mask marks each coordinate as observed, generated or absent, so any conditional or marginal is sampled by changing the mask. The mask is an input, rather than a tokenization, so the backbone can follow the data's structure and scale to many variables. On high-dimensional image denoising and shallow water inference, OneFlowSBI achieves lower posterior error than the baselines, samples far faster than a transformer-based generalist, and handles missing regions and partial observation windows without retraining. On most of the ten SBIBM tasks at the largest simulation budget, it matches or exceeds neural posterior estimation and is comparable to transformer-based generalists, while also providing the likelihood and marginals.</div>
+    <div class="drop" id="bib-ofs"><pre class="bib">@article{nautiyal2026oneflowsbi,
+  title   = {{OneFlowSBI}: One Model, Many Queries for Simulation-Based Inference},
+  author  = {Nautiyal, Mayank and Ju, Li and Ernfors, Melker and Hagland, Klara and Holma, Ville and Werk{\"o} S{\"o}derholm, Maximilian and Hellander, Andreas and Singh, Prashant},
+  journal = {arXiv preprint arXiv:2601.22951},
+  year    = {2026}
+}</pre></div>
+  </div>
+</div>
+
+<!-- REPVLM -->
+<div class="paper">
+  <div class="thumb"><img src="images/repvlm.png" alt="REPVLM overview"></div>
+  <div class="pbody">
+    <a class="ptitle" href="https://arxiv.org/pdf/2601.21662">Epistemic Uncertainty Quantification for Pre-trained VLMs via Riemannian Flow Matching</a>
+    <div class="authors">Li Ju*, <b>Mayank Nautiyal*</b>, Andreas Hellander, Ekta Vats, Prashant Singh</div>
+    <div class="pvenue">ICML 2026</div>
+    <div class="tldr">The negative log-density of a VLM embedding on the hypersphere, learned with Riemannian flow matching, as a measure of epistemic uncertainty.</div>
+    <div class="btns">
+      <a class="btn" href="https://arxiv.org/pdf/2601.21662">PDF</a>
+      <a class="btn" href="https://arxiv.org/abs/2601.21662">arXiv</a>
+      <button class="btn" data-drop="abs-rep">Abstract</button>
+      <button class="btn" data-drop="bib-rep">BibTeX</button>
+    </div>
+    <div class="drop" id="abs-rep">Vision-Language Models (VLMs) are typically deterministic in nature and lack intrinsic mechanisms to quantify epistemic uncertainty, which reflects the model's lack of knowledge or ignorance of its own representations. We theoretically motivate negative log-density of an embedding as a proxy for the epistemic uncertainty, where low-density regions signify model ignorance. The proposed method REPVLM computes the probability density on the hyperspherical manifold of the VLM embeddings using Riemannian Flow Matching. We empirically demonstrate that REPVLM achieves near-perfect correlation between uncertainty and prediction error, significantly outperforming existing baselines. Beyond classification, we also demonstrate that the model also provides a scalable metric for out-of-distribution detection and automated data curation.</div>
+    <div class="drop" id="bib-rep"><pre class="bib">@inproceedings{ju2026repvlm,
+  title     = {Epistemic Uncertainty Quantification for Pre-trained {VLMs} via Riemannian Flow Matching},
+  author    = {Ju, Li and Nautiyal, Mayank and Hellander, Andreas and Vats, Ekta and Singh, Prashant},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2026}
+}</pre></div>
+  </div>
+</div>
+
+<!-- ConDiSim -->
+<div class="paper">
+  <div class="thumb"><img src="images/condisim.png" alt="ConDiSim forward and reverse diffusion"></div>
+  <div class="pbody">
+    <a class="ptitle" href="https://arxiv.org/pdf/2505.08403">ConDiSim: Conditional Diffusion Models for Simulation-Based Inference</a>
+    <div class="authors"><b>Mayank Nautiyal</b>, Andreas Hellander, Prashant Singh</div>
+    <div class="pvenue">AISTATS 2026</div>
+    <div class="tldr">A conditional denoising diffusion model that approximates multimodal posteriors of simulators with intractable likelihoods.</div>
+    <div class="btns">
+      <a class="btn" href="https://arxiv.org/pdf/2505.08403">PDF</a>
+      <a class="btn" href="https://arxiv.org/abs/2505.08403">arXiv</a>
+      <button class="btn" data-drop="abs-cds">Abstract</button>
+      <button class="btn" data-drop="bib-cds">BibTeX</button>
+    </div>
+    <div class="drop" id="abs-cds">We present a conditional diffusion model, ConDiSim, for simulation-based inference of complex systems with intractable likelihoods. ConDiSim leverages denoising diffusion probabilistic models to approximate posterior distributions, consisting of a forward process that adds Gaussian noise to parameters, and a reverse process learning to denoise, conditioned on observed data. This approach effectively captures complex dependencies and multi-modalities within posteriors. ConDiSim is evaluated across ten benchmark problems and two real-world test problems, where it demonstrates effective posterior approximation accuracy while maintaining computational efficiency and stability in model training. ConDiSim offers a robust and extensible framework for simulation-based inference, particularly suitable for parameter inference workflows requiring fast inference methods.</div>
+    <div class="drop" id="bib-cds"><pre class="bib">@inproceedings{nautiyal2026condisim,
+  title     = {{ConDiSim}: Conditional Diffusion Models for Simulation-Based Inference},
+  author    = {Nautiyal, Mayank and Hellander, Andreas and Singh, Prashant},
+  booktitle = {International Conference on Artificial Intelligence and Statistics (AISTATS)},
+  year      = {2026}
+}</pre></div>
+  </div>
+</div>
+
+<!-- IJCNN -->
+<div class="paper">
+  <div class="thumb"><img src="images/vae_sbi.png" alt="Two-moons posterior from the VAE model"></div>
+  <div class="pbody">
+    <a class="ptitle" href="https://arxiv.org/pdf/2411.14511">Accelerating Simulation-Based Inference with Variational Autoencoders</a>
+    <div class="authors"><b>Mayank Nautiyal</b>, Andrey Shternshis, Andreas Hellander, Prashant Singh</div>
+    <div class="pvenue">IJCNN 2025, Rome<span class="badge">Oral</span></div>
+    <div class="tldr">Variational autoencoders with a data-adaptive or a standard Gaussian prior for fast amortised posterior estimation.</div>
+    <div class="btns">
+      <a class="btn" href="https://arxiv.org/pdf/2411.14511">PDF</a>
+      <a class="btn" href="https://arxiv.org/abs/2411.14511">arXiv</a>
+      <a class="btn" href="https://doi.org/10.1109/IJCNN64981.2025.11229190">IEEE</a>
+      <button class="btn" data-drop="abs-vae">Abstract</button>
+      <button class="btn" data-drop="bib-vae">BibTeX</button>
+    </div>
+    <div class="drop" id="abs-vae">We present a generative modeling approach based on the variational inference framework for likelihood-free simulation-based inference. The method leverages latent variables within variational autoencoders to efficiently estimate complex posterior distributions arising from stochastic simulations. We explore two variations of this approach distinguished by their treatment of the prior distribution. The first model adapts the prior based on observed data using a multivariate prior network, enhancing generalization across various posterior queries. In contrast, the second model utilizes a standard Gaussian prior, offering simplicity while still effectively capturing complex posterior distributions. We demonstrate the ability of the proposed approach to approximate complex posteriors while maintaining computational efficiency on well-established benchmark problems.</div>
+    <div class="drop" id="bib-vae"><pre class="bib">@inproceedings{nautiyal2025vae,
+  title     = {Accelerating Simulation-Based Inference with Variational Autoencoders},
+  author    = {Nautiyal, Mayank and Shternshis, Andrey and Hellander, Andreas and Singh, Prashant},
+  booktitle = {International Joint Conference on Neural Networks (IJCNN)},
+  year      = {2025},
+  doi       = {10.1109/IJCNN64981.2025.11229190}
+}</pre></div>
+  </div>
+</div>
+
+<!-- TCAS-II, no. 3 -->
+<div class="paper">
+  <div class="thumb"><img src="images/tcas_apa.png" alt="Network configuration"></div>
+  <div class="pbody">
+    <a class="ptitle" href="https://doi.org/10.1109/TCSII.2021.3127464">Low Complexity and Robust Diffusion Affine Projection Algorithms for Distributed Estimation</a>
+    <div class="authors"><b>Mayank Nautiyal</b>, Sankha Subhra Bhattacharjee, Nithin V. George</div>
+    <div class="pvenue">IEEE Transactions on Circuits and Systems II: Express Briefs, 2022</div>
+    <div class="tldr">Robust affine projection algorithms for coloured inputs and non-Gaussian noise, made cheaper with dichotomous coordinate descent.</div>
+    <div class="btns">
+      <a class="btn" href="https://doi.org/10.1109/TCSII.2021.3127464">IEEE</a>
+      <button class="btn" data-drop="abs-tc3">Abstract</button>
+      <button class="btn" data-drop="bib-tc3">BibTeX</button>
+    </div>
+    <div class="drop" id="abs-tc3">Diffusion affine projection algorithms have the ability to de-correlate the input signal and have faster convergence but with the expense of increased computational complexity. Moreover, traditional diffusion affine projection algorithms consider the noise to be of Gaussian nature. However, practically this noise can be non-Gaussian which can significantly deteriorate the convergence of the algorithms. To mitigate this issue in this brief, we propose two robust affine projection algorithms based on the generalized maximum correntropy criterion (d-A-GMCC) and the logarithmic hyperbolic cosine cost function (d-A-lncosh). To reduce the computational expense of the proposed algorithms, we propose dichotomous coordinate descent based d-A-GMCC and d-A-lncosh algorithms. Extensive simulation study for different Gaussian and non-Gaussian noise environments shows the improved estimation ability of proposed algorithms.</div>
+    <div class="drop" id="bib-tc3"><pre class="bib">@article{nautiyal2022lowcomplexity,
+  title   = {Low Complexity and Robust Diffusion Affine Projection Algorithms for Distributed Estimation},
+  author  = {Nautiyal, Mayank and Bhattacharjee, Sankha Subhra and George, Nithin V.},
+  journal = {IEEE Transactions on Circuits and Systems II: Express Briefs},
+  volume  = {69},
+  number  = {3},
+  pages   = {1952--1956},
+  year    = {2022},
+  doi     = {10.1109/TCSII.2021.3127464}
+}</pre></div>
+  </div>
+</div>
+
+<!-- TCAS-II, no. 1 -->
+<div class="paper">
+  <div class="thumb"><img src="images/tcas_sparse.png" alt="Adaptive graph network"></div>
+  <div class="pbody">
+    <a class="ptitle" href="https://doi.org/10.1109/TCSII.2021.3087535">Robust and Sparse Aware Diffusion Adaptive Algorithms for Distributed Estimation</a>
+    <div class="authors"><b>Mayank Nautiyal</b>, Sankha Subhra Bhattacharjee, Nithin V. George</div>
+    <div class="pvenue">IEEE Transactions on Circuits and Systems II: Express Briefs, 2022</div>
+    <div class="tldr">Sparsity-aware diffusion adaptive filters with lncosh and correntropy costs for distributed estimation under non-Gaussian noise.</div>
+    <div class="btns">
+      <a class="btn" href="https://doi.org/10.1109/TCSII.2021.3087535">IEEE</a>
+      <button class="btn" data-drop="abs-tc1">Abstract</button>
+      <button class="btn" data-drop="bib-tc1">BibTeX</button>
+    </div>
+    <div class="drop" id="abs-tc1">In distributed wireless sensor networks, geographically distributed sensors cooperate wirelessly with each other. While sensing from the environment, the signals from these sensors are often contaminated by noise. Traditional diffusion algorithms for distributed estimation consider this noise to be Gaussian in nature. However, in practice this noise can also be non-Gaussian, which leads to deterioration in performance of traditional adaptive algorithms. Moreover, the parameter vector to be estimated may be sparse in nature. To improve adaptive filter performance for distributed networks, we propose a set of sparsity aware diffusion adaptive filters which are robust to non-Gaussian noises. Extensive simulation study for different Gaussian and non-Gaussian noise environments show the improved estimation ability of the proposed algorithms for modelling highly, moderate and non-sparse distributed systems.</div>
+    <div class="drop" id="bib-tc1"><pre class="bib">@article{nautiyal2022robust,
+  title   = {Robust and Sparse Aware Diffusion Adaptive Algorithms for Distributed Estimation},
+  author  = {Nautiyal, Mayank and Bhattacharjee, Sankha Subhra and George, Nithin V.},
+  journal = {IEEE Transactions on Circuits and Systems II: Express Briefs},
+  volume  = {69},
+  number  = {1},
+  pages   = {239--243},
+  year    = {2022},
+  doi     = {10.1109/TCSII.2021.3087535}
+}</pre></div>
+  </div>
+</div>
+
+<!-- ==================== TEACHING & SERVICE (Izmailov plain lists) ==================== -->
+<h2>Supervision and Teaching</h2>
+<ul class="plain">
+  <li>Supervised eight Master's students at Uppsala University: a four-student project that led to OneFlowSBI,
+    a thesis on uncertainty quantification in simulation-based inference
+    (<a href="https://www.diva-portal.org/smash/record.jsf?pid=diva2%3A1979914">Oliver Cronsten, 2025</a>),
+    and three students on efficient video question answering (2026–present).</li>
+  <li>Teaching assistant for a Master's course in optimisation with 100+ students (2023–present).</li>
+</ul>
+
+<h2>Service</h2>
+<ul class="plain">
+  <li>Reviewer: CVPR 2027, IJCNN 2026.</li>
+  <li>Vice President, SIAM Uppsala Student Chapter (2025).</li>
+</ul>
+
+</main>
+<footer>
+  Last updated December 2026. Layout inspired by <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron's website</a>.
+</footer>
+
+<script>
+  // al-folio style toggles: one open panel per paper at a time.
+  document.querySelectorAll('button[data-drop]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var target = document.getElementById(b.dataset.drop);
+      var body = b.closest('.pbody');
+      var wasOpen = target.classList.contains('open');
+      body.querySelectorAll('.drop').forEach(function (d) { d.classList.remove('open'); });
+      body.querySelectorAll('button[data-drop]').forEach(function (x) { x.classList.remove('on'); });
+      if (!wasOpen) { target.classList.add('open'); b.classList.add('on'); }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel · Mayank Nautiyal</title>
+<meta name="description" content="Travel photos and timeline of Mayank Nautiyal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<main>
+
+<nav class="topnav"><a href="index.html">Home</a><a class="active" href="travel.html">Travel</a><a href="cv.pdf">CV</a></nav>
+
+<h1>Travel</h1>
+<p class="subtitle">Places I have been, for conferences and just for fun. Click a photo to enlarge it. More on <a href="https://www.instagram.com/mayank_nautiyal_live/">Instagram</a>.</p>
+
+<div class="timeline" id="timeline"></div>
+
+</main>
+<footer>
+  Last updated December 2026. <a href="index.html">Back to home</a>.
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""><div class="cap"></div></div>
+
+<script src="travel.js?v=12"></script>
+<script>
+  // Build the timeline from TRIPS (edit travel.js, not this file).
+  var tl = document.getElementById('timeline');
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  var lastYear = null;
+  TRIPS.forEach(function (t) {
+    // Year heading whenever the year changes ("July 2026" -> 2026).
+    var m = String(t.date).match(/(\d{4})\s*$/);
+    var year = m ? m[1] : '';
+    var month = String(t.date).replace(/\s*\d{4}\s*$/, '');
+    if (year && year !== lastYear) {
+      tl.appendChild(el('h2', 'year', year));
+      lastYear = year;
+    }
+    var trip = el('section', 'trip');
+    trip.appendChild(el('div', 'when', month || t.date));
+    var where = el('div', 'where', t.place);
+    if (t.country) { where.appendChild(document.createTextNode(', ')); where.appendChild(el('span', 'country', t.country)); }
+    trip.appendChild(where);
+    if (t.story) trip.appendChild(el('p', 'story', t.story));
+    var g = el('div', 'gallery');
+    if (t.photos && t.photos.length) {
+      t.photos.forEach(function (p) {
+        var img = el('img');
+        img.src = 'images/travel/' + p.file;
+        img.alt = p.caption || (t.place + ' photo');
+        img.loading = 'lazy';
+        img.dataset.cap = p.caption || '';
+        g.appendChild(img);
+      });
+    } else {
+      g.appendChild(el('div', 'empty', 'Photos coming soon'));
+    }
+    trip.appendChild(g);
+    tl.appendChild(trip);
+  });
+
+  // Simple lightbox.
+  var lb = document.getElementById('lightbox');
+  tl.addEventListener('click', function (e) {
+    if (e.target.tagName !== 'IMG') return;
+    lb.querySelector('img').src = e.target.src;
+    lb.querySelector('.cap').textContent = e.target.dataset.cap;
+    lb.classList.add('open');
+  });
+  lb.addEventListener('click', function () { lb.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
