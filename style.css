@@ -156,3 +156,7 @@ footer {
   color: #fff; background: var(--accent); border-radius: 999px; padding: 3px 12px;
 }
 .timeline h2.year:not(:first-child) { margin-top: 10px; }
+
+/* visitor counter (Flag Counter) in the footer */
+footer .visitors { margin-bottom: 12px; }
+footer .visitors img { display: block; max-width: 100%; height: auto; }
